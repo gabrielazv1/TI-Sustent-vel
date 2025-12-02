@@ -1,0 +1,55 @@
+<div class="min-h-screen bg-gradient-to-br from-gray-50 to-purple-50/30 p-6">
+  <div class="max-w-7xl mx-auto">
+    <!-- Cabeçalho -->
+    <div class="flex items-center justify-between mb-8">
+      <div>
+        <div class="flex items-center gap-3 mb-2">
+          <div class="p-2 bg-purple-100 rounded-lg">
+            <i-feather name="Gift" class="w-6 h-6 text-purple-600"></i-feather>
+          </div>
+          <h1 class="text-3xl font-bold text-gray-900">Gerenciar Recompensas</h1>
+        </div>
+        <p class="text-gray-600">Configure as recompensas disponíveis no programa</p>
+      </div>
+      <button
+        (click)="novaRecompensa()"
+        class="bg-purple-600 hover:bg-purple-700 text-white px-6 py-2 rounded-lg font-medium transition-colors inline-flex items-center"
+      >
+        <i-feather name="Plus" class="w-5 h-5 mr-2"></i-feather>
+        Nova Recompensa
+      </button>
+    </div>
+
+    <!-- Formulário -->
+    <app-recompensa-form
+      *ngIf="showForm"
+      [recompensa]="editingRecompensa"
+      (submit)="onSubmit($event)"
+      (cancel)="onCancel()"
+    ></app-recompensa-form>
+
+    <!-- Loading State -->
+    <div *ngIf="isLoading" class="flex justify-center py-12">
+      <div class="text-center">
+        <div class="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-purple-600 mb-4"></div>
+        <p class="text-gray-600">Carregando recompensas...</p>
+      </div>
+    </div>
+
+    <!-- Lista de Recompensas -->
+    <div *ngIf="!isLoading" class="grid md:grid-cols-2 gap-6">
+      <app-recompensa-card
+        *ngFor="let recompensa of recompensas"
+        [recompensa]="recompensa"
+        (edit)="onEdit($event)"
+        (delete)="onDelete($event)"
+      ></app-recompensa-card>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="!isLoading && recompensas.length === 0" class="text-center py-12">
+      <i-feather name="Gift" class="w-16 h-16 text-gray-400 mx-auto mb-4"></i-feather>
+      <p class="text-gray-600">Nenhuma recompensa cadastrada ainda.</p>
+    </div>
+  </div>
+</div>

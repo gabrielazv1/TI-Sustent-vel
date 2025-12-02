@@ -1,0 +1,74 @@
+<div 
+  class="bg-white rounded-xl shadow-sm border p-6"
+  [class.border-red-300]="emRisco"
+  [class.border-gray-100]="!emRisco"
+>
+  <!-- Alerta de Baixo Estoque -->
+  <div *ngIf="emRisco" class="flex items-center gap-2 mb-4 p-3 bg-red-50 rounded-lg">
+    <i-feather name="alert-circle" class="w-5 h-5 text-red-600"></i-feather>
+    <span class="text-sm font-medium text-red-800">Estoque baixo!</span>
+  </div>
+
+  <!-- Cabeçalho com Título e Status -->
+  <div class="flex items-start justify-between mb-4">
+    <div class="flex items-center gap-3">
+      <div>
+        <h3 class="text-lg font-semibold text-gray-900">{{ recompensa.nome }}</h3>
+        <p class="text-sm text-gray-600 mt-1">{{ recompensa.descricao }}</p>
+      </div>
+    </div>
+    <span 
+      class="px-3 py-1 rounded-full text-xs font-medium"
+      [class]="statusColors[recompensa.status]"
+    >
+      {{ recompensa.status }}
+    </span>
+  </div>
+
+  <div class="space-y-4">
+    <!-- Informações da Recompensa -->
+    <div class="space-y-3 text-sm">
+      <div class="flex justify-between items-center">
+        <span class="text-gray-600">Pontos Necessários:</span>
+        <span class="font-semibold text-purple-600">{{ recompensa.pontos_necessarios }} pts</span>
+      </div>
+      
+      <div class="flex justify-between items-center">
+        <span class="text-gray-600">Categoria:</span>
+        <span class="font-medium text-gray-900">{{ recompensa.categoria }}</span>
+      </div>
+      
+      <div class="flex justify-between items-center">
+        <span class="text-gray-600">Estoque Disponível:</span>
+        <span class="font-medium" [class]="recompensa.estoque <= 10 ? 'text-red-600' : 'text-gray-900'">
+          {{ recompensa.estoque }} unidades
+        </span>
+      </div>
+      
+      <div class="flex justify-between items-center">
+        <span class="text-gray-600">Validade:</span>
+        <span class="font-medium text-gray-900">{{ recompensa.validade_dias }} dias</span>
+      </div>
+    </div>
+
+    <!-- Botões de Ação -->
+    <div class="flex gap-2 pt-4 border-t border-gray-200">
+      <button
+        type="button"
+        (click)="onEdit()"
+        class="flex-1 px-3 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors flex items-center justify-center text-sm"
+      >
+        <i-feather name="Edit" class="w-4 h-4 mr-2"></i-feather>
+        Editar
+      </button>
+      
+      <button
+        type="button"
+        (click)="onDelete()"
+        class="px-3 py-2 border border-gray-300 text-red-600 rounded-lg hover:bg-red-50 transition-colors flex items-center justify-center text-sm"
+      >
+        <i-feather name="Trash2" class="w-4 h-4"></i-feather>
+      </button>
+    </div>
+  </div>
+</div>

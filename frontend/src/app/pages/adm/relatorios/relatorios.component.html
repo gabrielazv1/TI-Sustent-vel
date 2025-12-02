@@ -1,0 +1,60 @@
+<div class="container mx-auto px-4 py-6">
+  
+  <!-- ✅ TÍTULO ADICIONADO -->
+  <div class="mb-8">
+    <div class="flex items-center gap-3 mb-2">
+      <div class="p-2 bg-emerald-100 rounded-lg">
+        <i-feather name="bar-chart-2" class="w-6 h-6 text-emerald-600"></i-feather>
+      </div>
+      <h1 class="text-3xl font-bold text-gray-900">
+        Relatórios de Desempenho
+      </h1>
+    </div>
+    <p class="text-gray-600">
+      Analise o desempenho ambiental e financeiro da sua operação
+    </p>
+  </div>
+
+  <!-- Filtros -->
+  <app-report-filters
+    [initialFilters]="currentFilters"
+    (filterChanged)="onFilterChanged($event)"
+    (exportClicked)="onExportClicked($event)">
+  </app-report-filters>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="flex items-center justify-center py-20">
+    <div class="text-center">
+      <div class="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-emerald-600 mb-4"></div>
+      <p class="text-gray-600">Carregando dados do relatório...</p>
+    </div>
+  </div>
+
+  <!-- Gráficos -->
+  <div *ngIf="!isLoading && relatorioData" class="grid grid-cols-1 xl:grid-cols-2 gap-6 mt-6">
+    
+    <!-- Performance Chart -->
+    <div class="xl:col-span-2">
+      <app-performance-chart 
+        [data]="relatorioData.performance"
+        [selectedCategory]="currentFilters.category">
+      </app-performance-chart>
+    </div>
+
+    <!-- Category Distribution -->
+    <div>
+      <app-category-distribution 
+        [data]="relatorioData.categories"
+        [selectedCategory]="currentFilters.category">
+      </app-category-distribution>
+    </div>
+
+    <!-- Records Table -->
+    <div>
+      <app-records-table 
+        [data]="relatorioData.records">
+      </app-records-table>
+    </div>
+
+  </div>
+</div>

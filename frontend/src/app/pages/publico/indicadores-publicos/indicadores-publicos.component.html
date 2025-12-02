@@ -1,0 +1,194 @@
+<div class="min-h-screen bg-gradient-to-br from-emerald-50 via-green-50 to-teal-50">
+  <div class="bg-gradient-to-r from-emerald-600 to-teal-600 text-white py-16 px-6 shadow-xl">
+    <div class="max-w-6xl mx-auto">
+      
+      <!-- Botões de Login/Cadastro (Topo da Página Pública) -->
+      <div class="flex justify-end gap-4 mb-8">
+        <a
+          routerLink="/registro"
+          class="px-6 py-2 bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white rounded-lg font-semibold transition"
+        >
+          Cadastrar
+        </a>
+        <a
+          routerLink="/login"
+          class="px-6 py-2 bg-white text-emerald-600 hover:bg-emerald-50 rounded-lg font-semibold transition shadow-md"
+        >
+          Fazer Login
+        </a>
+      </div>
+
+      <div class="text-center">
+        <div class="flex justify-center mb-6">
+          <div class="p-4 bg-white/20 rounded-full backdrop-blur-sm">
+            <i-feather name="feather" class="w-16 h-16"></i-feather>
+          </div>
+        </div>
+        <h1 class="text-5xl font-bold mb-4">GSR - Gestão Sustentável de Recursos</h1>
+        <p class="text-xl text-emerald-100 max-w-3xl mx-auto">
+          Transformando desperdício em oportunidade. Acompanhe nosso impacto ambiental e social em tempo real.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="max-w-6xl mx-auto px-6 py-12">
+    <div class="flex items-center justify-center py-20">
+      <div class="text-center">
+        <div class="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-emerald-600 mb-4"></div>
+        <p class="text-gray-600">Carregando indicadores...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content - Indicadores -->
+  <div *ngIf="!isLoading" class="max-w-6xl mx-auto px-6 py-12">
+    
+    <!-- Principais Indicadores (Cards) -->
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+      
+      <!-- Card 1: Total Reaproveitado -->
+      <div class="bg-white rounded-2xl shadow-lg p-6 border-t-4 border-emerald-500 hover:shadow-xl transition-all">
+        <div class="flex items-center gap-4 mb-3">
+          <div class="p-3 bg-emerald-100 rounded-xl">
+            <i-feather name="refresh-cw" class="w-8 h-8 text-emerald-600"></i-feather> 
+          </div>
+        </div>
+        <p class="text-sm text-gray-600 mb-1">Total Reaproveitado</p>
+        <!-- AGORA VEM DO SERVIÇO -->
+        <p class="text-3xl font-bold text-gray-900">{{ totalReaproveitado }}</p>
+        <p class="text-sm text-gray-500">kg / litros</p>
+      </div>
+
+      <!-- Card 2: Economia Gerada -->
+      <div class="bg-white rounded-2xl shadow-lg p-6 border-t-4 border-green-500 hover:shadow-xl transition-all">
+        <div class="flex items-center gap-4 mb-3">
+          <div class="p-3 bg-green-100 rounded-xl">
+            <i-feather name="trending-up" class="w-8 h-8 text-green-600"></i-feather>
+          </div>
+        </div>
+        <p class="text-sm text-gray-600 mb-1">Economia Gerada</p>
+        <p class="text-3xl font-bold text-gray-900">
+          {{ totalEconomizado | currency:'BRL':'symbol':'1.2-2':'pt' }}
+        </p>
+        <p class="text-sm text-gray-500">em reaproveitamento</p>
+      </div>
+
+      <!-- Card 3: Clientes Ativos -->
+      <div class="bg-white rounded-2xl shadow-lg p-6 border-t-4 border-blue-500 hover:shadow-xl transition-all">
+        <div class="flex items-center gap-4 mb-3">
+          <div class="p-3 bg-blue-100 rounded-xl">
+            <i-feather name="users" class="w-8 h-8 text-blue-600"></i-feather>
+          </div>
+        </div>
+        <p class="text-sm text-gray-600 mb-1">Clientes Ativos</p>
+        <p class="text-3xl font-bold text-gray-900">{{ clientesAtivos }}</p>
+        <p class="text-sm text-gray-500">participando do programa</p>
+      </div>
+
+      <!-- Card 4: Pontos Distribuídos -->
+      <div class="bg-white rounded-2xl shadow-lg p-6 border-t-4 border-amber-500 hover:shadow-xl transition-all">
+        <div class="flex items-center gap-4 mb-3">
+          <div class="p-3 bg-amber-100 rounded-xl">
+            <i-feather name="award" class="w-8 h-8 text-amber-600"></i-feather>
+          </div>
+        </div>
+        <p class="text-sm text-gray-600 mb-1">Pontos Distribuídos</p>
+        <p class="text-3xl font-bold text-gray-900">{{ totalPontos }}</p>
+        <p class="text-sm text-gray-500">total acumulado</p>
+      </div>
+    </div>
+
+    <!-- Distribuição por Material (Listas com Barra de Progresso) -->
+    <div class="bg-white rounded-2xl shadow-lg p-8 mb-12 hover:shadow-xl transition-all">
+      <h2 class="text-2xl font-bold text-gray-900 mb-6">Distribuição por Material</h2>
+      <div class="space-y-4">
+        <div *ngFor="let material of materiaisOrdenados">
+          <ng-container *ngIf="material.quantidade > 0">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-medium text-gray-900">{{ material.nome }}</span>
+              <span class="text-sm text-gray-600">
+                {{ material.quantidade }} kg ({{ material.porcentagem }}%)
+              </span>
+            </div>
+            <div class="h-3 bg-gray-200 rounded-full overflow-hidden">
+              <div
+                class="h-full bg-gradient-to-r from-emerald-500 to-teal-500 rounded-full transition-all duration-500"
+                [style.width.%]="material.porcentagem"
+              ></div>
+            </div>
+          </ng-container>
+        </div>
+      </div>
+    </div>
+
+    <!-- Impacto Ambiental (Cálculos de Árvores, Água, CO2) -->
+    <div class="bg-gradient-to-br from-emerald-600 to-teal-600 rounded-2xl shadow-lg p-8 text-white hover:shadow-xl transition-all">
+      <h2 class="text-2xl font-bold mb-6">Nosso Impacto Ambiental</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        
+        <!-- Árvores Preservadas -->
+        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6">
+          <p class="text-3xl font-bold mb-2">🌳</p>
+          <p class="text-2xl font-bold mb-1">
+            {{ totalReaproveitado * 0.02 | number:'1.0-1' }}
+          </p>
+          <p class="text-emerald-100">Árvores preservadas</p>
+        </div>
+
+        <!-- Água Economizada -->
+        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6">
+          <p class="text-3xl font-bold mb-2">💧</p>
+          <p class="text-2xl font-bold mb-1">
+            {{ totalReaproveitado * 50 | number:'1.0-0' }}
+          </p>
+          <p class="text-emerald-100">Litros de água economizados</p>
+        </div>
+
+        <!-- CO₂ Evitado -->
+        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6">
+          <p class="text-3xl font-bold mb-2">♻️</p>
+          <p class="text-2xl font-bold mb-1">
+            {{ totalReaproveitado * 0.8 | number:'1.0-1' }}
+          </p>
+          <p class="text-emerald-100">kg de CO₂ evitados</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Call to Action -->
+    <div class="text-center mt-12 bg-white rounded-2xl shadow-lg p-8 hover:shadow-xl transition-all">
+      <h2 class="text-2xl font-bold text-gray-900 mb-4">
+        Faça Parte Dessa Transformação
+      </h2>
+      <p class="text-gray-600 mb-6 max-w-2xl mx-auto">
+        Junte-se ao nosso programa de pontos e contribua para um futuro mais sustentável.
+        Cada ação conta!
+      </p>
+      <div class="flex gap-4 justify-center">
+        <a
+          routerLink="/registro"
+          class="px-8 py-3 bg-gradient-to-r from-emerald-600 to-teal-600 text-white rounded-lg font-semibold hover:shadow-xl transition shadow-md"
+        >
+          Cadastre-se Agora
+        </a>
+        <a
+          routerLink="/login"
+          class="px-8 py-3 border-2 border-emerald-600 text-emerald-600 rounded-lg font-semibold hover:bg-emerald-50 transition"
+        >
+          Fazer Login
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="bg-gray-900 text-white py-8 mt-12">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <p class="text-gray-400">
+        © 2025 GSR - Gestão Sustentável de Recursos. Todos os direitos reservados.
+      </p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,16 @@
+/* Estas 3 linhas são adicionadas automaticamente pelo `ng add tailwindcss`.
+  Elas importam todos os estilos do Tailwind para o seu projeto.
+*/
+@import "tailwindcss";
+
+/* Isto é o que você perguntou.
+  Colocamos aqui, neste arquivo (src/styles.css), logo abaixo das linhas do Tailwind.
+*/
+@layer components {
+  /* Isto "cria" a classe .active-link que o seu
+    HTML da sidebar (routerLinkActive) vai usar.
+  */
+  .active-link {
+    @apply bg-white/20 backdrop-blur-sm text-white font-medium;
+  }
+}

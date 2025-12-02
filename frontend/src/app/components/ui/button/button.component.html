@@ -1,0 +1,8 @@
+<button
+  [type]="type"
+  [class]="getButtonClasses()"
+  [disabled]="disabled"
+  (click)="onClick.emit($event)"
+>
+  <ng-content></ng-content>
+</button>

@@ -1,0 +1,48 @@
+<div class="min-h-screen bg-gradient-to-br from-gray-50 to-pink-50/30 p-6">
+  <div class="max-w-7xl mx-auto">
+    <!-- Cabeçalho -->
+    <div class="mb-8">
+      <div class="flex items-center gap-3 mb-2">
+        <div class="p-2 bg-pink-100 rounded-lg">
+          <i-feather name="gift" class="w-6 h-6 text-pink-600"></i-feather>
+        </div>
+        <h1 class="text-3xl font-bold text-gray-900">Recompensas</h1>
+      </div>
+      <p class="text-gray-600">Resgate suas recompensas com os pontos acumulados</p>
+    </div>
+
+    <!-- Card de Pontos -->
+    <div class="bg-gradient-to-r from-pink-600 to-purple-600 rounded-xl shadow-lg p-6 mb-8 text-white">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-pink-100 mb-1">Seus Pontos</p>
+          <p class="text-4xl font-bold">{{ pontosDisponiveis }}</p>
+        </div>
+        <i-feather name="award" class="w-16 h-16 text-white/30"></i-feather>
+      </div>
+    </div>
+
+    <!-- Recompensas Disponíveis -->
+    <div class="mb-8">
+      <h2 class="text-xl font-semibold text-gray-900 mb-4">Recompensas Disponíveis</h2>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <app-recompensa-card-cliente
+          *ngFor="let recompensa of recompensas"
+          [recompensa]="recompensa"
+          [pontosDisponiveis]="pontosDisponiveis"
+          (resgatar)="handleResgatar(recompensa)"
+        ></app-recompensa-card-cliente>
+      </div>
+
+      <div *ngIf="recompensas.length === 0 && !isLoading" class="text-center py-12 bg-white rounded-xl">
+        <i-feather name="gift" class="w-16 h-16 text-gray-400 mx-auto mb-4"></i-feather>
+        <p class="text-gray-600">Nenhuma recompensa disponível no momento.</p>
+      </div>
+    </div>
+    
+    <!-- Loading -->
+    <div *ngIf="isLoading" class="flex justify-center items-center py-12">
+      <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-pink-600"></div>
+    </div>
+  </div>
+</div>

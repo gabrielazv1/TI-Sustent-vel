@@ -1,0 +1,51 @@
+<div class="min-h-screen bg-slate-50 p-8">
+  <div class="max-w-7xl mx-auto">
+    <!-- Cabeçalho -->
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
+      <div>
+        <h1 class="text-4xl font-bold text-slate-800 mb-2">Cadastrar Materiais</h1>
+        <p class="text-slate-600">Gerencie os materiais reaproveitados</p>
+      </div>
+      
+      <button
+        (click)="abrirFormulario()"
+        class="bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg px-6 py-3 rounded-lg font-medium transition-colors inline-flex items-center"
+      >
+        <i-feather name="Plus" class="w-5 h-5 mr-2"></i-feather>
+        Adicionar Material
+      </button>
+    </div>
+    <!-- Formulário de Material -->
+    <app-material-form
+      *ngIf="showForm"
+      [material]="editingMaterial"
+      (submit)="onSubmit($event)"
+      (cancel)="onCancel()"
+    ></app-material-form>
+
+    <!-- Loading State -->
+    <div *ngIf="isLoading" class="flex justify-center py-12">
+      <div class="text-center">
+        <div class="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-emerald-600 mb-4"></div>
+        <p class="text-gray-600">Carregando materiais...</p>
+      </div>
+    </div>
+
+    <!-- Grid de Materiais -->
+    <div *ngIf="!isLoading" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <app-material-card
+        *ngFor="let material of materiais"
+        [material]="material"
+        (edit)="onEdit($event)"
+        (delete)="onDelete($event)"
+      ></app-material-card>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="!isLoading && materiais.length === 0" class="text-center py-12">
+      <i-feather name="Package" class="w-16 h-16 mx-auto mb-4 text-slate-300"></i-feather>
+      <h3 class="text-lg font-semibold text-slate-900 mb-2">Nenhum material registrado</h3>
+      <p class="text-slate-600 mb-4">Comece adicionando seu primeiro material reaproveitado</p>
+    </div>
+  </div>
+</div>

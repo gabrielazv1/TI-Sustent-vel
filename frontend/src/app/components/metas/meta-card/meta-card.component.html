@@ -1,0 +1,90 @@
+<div 
+  class="bg-white rounded-xl shadow-sm border p-6"
+  [class.border-red-300]="emRisco"
+  [class.border-gray-100]="!emRisco"
+>
+  <!-- Alerta de Meta em Risco -->
+  <div *ngIf="emRisco" class="flex items-center gap-2 mb-4 p-3 bg-red-50 rounded-lg">
+    <i-feather name="alert-circle" class="w-5 h-5 text-red-600"></i-feather>
+    <span class="text-sm font-medium text-red-800">Meta em risco!</span>
+  </div>
+
+  <!-- Cabeçalho com Título e Status -->
+  <div class="flex items-start justify-between mb-4">
+    <div>
+      <h3 class="text-lg font-semibold text-gray-900">{{ meta.titulo }}</h3>
+      <p class="text-sm text-gray-600 mt-1">{{ meta.descricao }}</p>
+    </div>
+    <span 
+      class="px-3 py-1 rounded-full text-xs font-medium"
+      [class]="statusColors[meta.status]"
+    >
+      {{ meta.status }}
+    </span>
+  </div>
+
+  <div class="space-y-4">
+    <!-- Informações do Material e Período -->
+    <div class="flex items-center justify-between text-sm">
+      <span class="text-gray-600">Material: {{ meta.tipo_material }}</span>
+      <span class="text-gray-600">Período: {{ meta.periodo }}</span>
+    </div>
+
+    <!-- Barra de Progresso -->
+    <div>
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-sm font-medium text-gray-700">Progresso</span>
+        <span class="text-sm font-semibold text-gray-900">
+          {{ meta.progresso_atual.toFixed(1) }} / {{ meta.valor_meta }} kg
+        </span>
+      </div>
+      
+      <!-- Barra de Progresso Customizada -->
+      <div class="h-3 bg-gray-200 rounded-full overflow-hidden">
+        <div 
+          class="h-full bg-gradient-to-r from-blue-500 to-blue-600 rounded-full transition-all duration-300"
+          [style.width.%]="getProgressoWidth()"
+        ></div>
+      </div>
+      
+      <p class="text-xs text-gray-600 mt-1 text-right">
+        {{ meta.porcentagem.toFixed(1) }}% concluído
+      </p>
+    </div>
+
+    <!-- Datas e Dias Restantes -->
+    <div class="flex items-center gap-4 text-sm text-gray-600">
+      <div class="flex items-center gap-2">
+        <i-feather name="Calendar" class="w-4 h-4"></i-feather>
+        <span>
+          {{ formatarData(meta.data_inicio) }} - {{ formatarData(meta.data_fim) }}
+        </span>
+      </div>
+      
+      <div *ngIf="meta.status === 'Ativa'" class="flex items-center gap-2">
+        <i-feather name="TrendingUp" class="w-4 h-4"></i-feather>
+        <span>{{ diasRestantes > 0 ? diasRestantes + ' dias restantes' : 'Prazo expirado' }}</span>
+      </div>
+    </div>
+
+    <!-- Botões de Ação -->
+    <div class="flex gap-2 pt-4 border-t border-gray-200">
+      <button
+        type="button"
+        (click)="onEdit()"
+        class="flex-1 px-3 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors flex items-center justify-center text-sm"
+      >
+        <i-feather name="Edit" class="w-4 h-4 mr-2"></i-feather>
+        Editar
+      </button>
+      
+      <button
+        type="button"
+        (click)="onDelete()"
+        class="px-3 py-2 border border-gray-300 text-red-600 rounded-lg hover:bg-red-50 transition-colors flex items-center justify-center text-sm"
+      >
+        <i-feather name="Trash2" class="w-4 h-4"></i-feather>
+      </button>
+    </div>
+  </div>
+</div>

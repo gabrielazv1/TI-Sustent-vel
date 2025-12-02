@@ -1,0 +1,194 @@
+<div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 mb-6">
+  <div class="flex items-center justify-between mb-4">
+    <h3 class="text-lg font-semibold text-gray-900">
+      {{ recompensa ? 'Editar Recompensa' : 'Nova Recompensa' }}
+    </h3>
+    <button 
+      type="button"
+      (click)="onCancel()"
+      class="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+    >
+      <i-feather name="X" class="w-5 h-5 text-gray-600"></i-feather>
+    </button>
+  </div>
+
+  <form #recompensaForm="ngForm" (ngSubmit)="onSubmit()" class="space-y-4" novalidate>
+    <div class="grid md:grid-cols-2 gap-4">
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">
+          Nome da Recompensa *
+        </label>
+        <input
+          type="text"
+          [(ngModel)]="formData.nome"
+          name="nome"
+          #nome="ngModel"
+          required
+          minlength="2"
+          [class.border-red-300]="isFieldInvalid('nome')"
+          [class.focus:ring-red-500]="isFieldInvalid('nome')"
+          class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+          placeholder="Digite o nome da recompensa"
+        >
+        <div *ngIf="isFieldInvalid('nome')" class="text-red-600 text-xs mt-1">
+          <span *ngIf="nome.errors?.['required']">Nome é obrigatório</span>
+          <span *ngIf="nome.errors?.['minlength']">Nome deve ter pelo menos 2 caracteres</span>
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">
+          Categoria *
+        </label>
+        <select
+          [(ngModel)]="formData.categoria"
+          name="categoria"
+          #categoria="ngModel"
+          required
+          [class.border-red-300]="isFieldInvalid('categoria')"
+          [class.focus:ring-red-500]="isFieldInvalid('categoria')"
+          class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+        >
+          <option *ngFor="let cat of categorias" [value]="cat">{{ cat }}</option>
+        </select>
+        <div *ngIf="isFieldInvalid('categoria')" class="text-red-600 text-xs mt-1">
+          <span *ngIf="categoria.errors?.['required']">Categoria é obrigatória</span>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">
+        Descrição *
+      </label>
+      <textarea
+        [(ngModel)]="formData.descricao"
+        name="descricao"
+        #descricao="ngModel"
+        required
+        minlength="10"
+        [class.border-red-300]="isFieldInvalid('descricao')"
+        [class.focus:ring-red-500]="isFieldInvalid('descricao')"
+        class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+        placeholder="Descreva a recompensa..."
+      ></textarea>
+      <div *ngIf="isFieldInvalid('descricao')" class="text-red-600 text-xs mt-1">
+        <span *ngIf="descricao.errors?.['required']">Descrição é obrigatória</span>
+        <span *ngIf="descricao.errors?.['minlength']">Descrição deve ter pelo menos 10 caracteres</span>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-4">
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">
+          Pontos Necessários *
+        </label>
+        <input
+          type="number"
+          [(ngModel)]="formData.pontos_necessarios"
+          name="pontos_necessarios"
+          #pontos="ngModel"
+          required
+          min="1"
+          pattern="[0-9]*"
+          [class.border-red-300]="isFieldInvalid('pontos_necessarios')"
+          [class.focus:ring-red-500]="isFieldInvalid('pontos_necessarios')"
+          class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+          placeholder="0"
+        >
+        <div *ngIf="isFieldInvalid('pontos_necessarios')" class="text-red-600 text-xs mt-1">
+          <span *ngIf="pontos.errors?.['required']">Pontos são obrigatórios</span>
+          <span *ngIf="pontos.errors?.['min'] || pontos.errors?.['pattern']">Pontos devem ser um número maior que zero</span>
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">
+          Estoque *
+        </label>
+        <input
+          type="number"
+          [(ngModel)]="formData.estoque"
+          name="estoque"
+          #estoque="ngModel"
+          required
+          min="0"
+          pattern="[0-9]*"
+          [class.border-red-300]="isFieldInvalid('estoque')"
+          [class.focus:ring-red-500]="isFieldInvalid('estoque')"
+          class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+          placeholder="0"
+        >
+        <div *ngIf="isFieldInvalid('estoque')" class="text-red-600 text-xs mt-1">
+          <span *ngIf="estoque.errors?.['required']">Estoque é obrigatório</span>
+          <span *ngIf="estoque.errors?.['min'] || estoque.errors?.['pattern']">Estoque deve ser um número não negativo</span>
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">
+          Validade (dias) *
+        </label>
+        <input
+          type="number"
+          [(ngModel)]="formData.validade_dias"
+          name="validade_dias"
+          #validade="ngModel"
+          required
+          min="1"
+          pattern="[0-9]*"
+          [class.border-red-300]="isFieldInvalid('validade_dias')"
+          [class.focus:ring-red-500]="isFieldInvalid('validade_dias')"
+          class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+          placeholder="30"
+        >
+        <div *ngIf="isFieldInvalid('validade_dias')" class="text-red-600 text-xs mt-1">
+          <span *ngIf="validade.errors?.['required']">Validade é obrigatória</span>
+          <span *ngIf="validade.errors?.['min'] || validade.errors?.['pattern']">Validade deve ser um número maior que zero</span>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">
+        Status *
+      </label>
+      <select
+        [(ngModel)]="formData.status"
+        name="status"
+        #status="ngModel"
+        required
+        [class.border-red-300]="isFieldInvalid('status')"
+        [class.focus:ring-red-500]="isFieldInvalid('status')"
+        class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+      >
+        <option *ngFor="let stat of statusOptions" [value]="stat">{{ stat }}</option>
+      </select>
+      <div *ngIf="isFieldInvalid('status')" class="text-red-600 text-xs mt-1">
+        <span *ngIf="status.errors?.['required']">Status é obrigatório</span>
+      </div>
+    </div>
+
+    <div class="flex justify-end gap-3 pt-4">
+      <button
+        type="button"
+        (click)="onCancel()"
+        class="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors"
+      >
+        Cancelar
+      </button>
+      <button
+        type="submit"
+        [disabled]="recompensaForm.invalid"
+        class="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+      >
+        {{ recompensa ? 'Atualizar' : 'Criar Recompensa' }}
+      </button>
+    </div>
+
+    <div *ngIf="false" class="text-xs text-gray-500 mt-2">
+      Formulário válido: {{ !recompensaForm.invalid }}<br>
+      Pode enviar: {{ canSubmit }}
+    </div>
+  </form>
+</div>

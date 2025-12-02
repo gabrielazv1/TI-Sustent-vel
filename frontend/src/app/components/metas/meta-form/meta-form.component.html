@@ -1,0 +1,213 @@
+<div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 mb-6">
+  <div class="flex items-center justify-between mb-4">
+    <h3 class="text-lg font-semibold text-gray-900">
+      {{ meta ? 'Editar Meta' : 'Nova Meta' }}
+    </h3>
+    <button 
+      type="button"
+      (click)="onCancel()"
+      class="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+    >
+      <i-feather name="X" class="w-5 h-5 text-gray-600"></i-feather>
+    </button>
+  </div>
+
+  <form #metaForm="ngForm" (ngSubmit)="onSubmit()" class="space-y-4" novalidate>
+    <div class="grid md:grid-cols-2 gap-4">
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">
+          Título da Meta *
+        </label>
+        <input
+          type="text"
+          [(ngModel)]="formData.titulo"
+          name="titulo"
+          #titulo="ngModel"
+          required
+          minlength="3"
+          [class.border-red-300]="isFieldInvalid('titulo')"
+          [class.focus:ring-red-500]="isFieldInvalid('titulo')"
+          class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+          placeholder="Digite o título da meta"
+        >
+        <div *ngIf="isFieldInvalid('titulo')" class="text-red-600 text-xs mt-1">
+          <span *ngIf="titulo.errors?.['required']">Título é obrigatório</span>
+          <span *ngIf="titulo.errors?.['minlength']">Título deve ter pelo menos 3 caracteres</span>
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">
+          Período *
+        </label>
+        <select
+          [(ngModel)]="formData.periodo"
+          name="periodo"
+          #periodo="ngModel"
+          required
+          [class.border-red-300]="isFieldInvalid('periodo')"
+          [class.focus:ring-red-500]="isFieldInvalid('periodo')"
+          class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+        >
+          <option *ngFor="let periodo of periodos" [value]="periodo.value">
+            {{ periodo.label }}
+          </option>
+        </select>
+        <div *ngIf="isFieldInvalid('periodo')" class="text-red-600 text-xs mt-1">
+          <span *ngIf="periodo.errors?.['required']">Período é obrigatório</span>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">
+        Descrição *
+      </label>
+      <textarea
+        [(ngModel)]="formData.descricao"
+        name="descricao"
+        #descricao="ngModel"
+        required
+        minlength="10"
+        [class.border-red-300]="isFieldInvalid('descricao')"
+        [class.focus:ring-red-500]="isFieldInvalid('descricao')"
+        class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+        placeholder="Descreva a meta..."
+      ></textarea>
+      <div *ngIf="isFieldInvalid('descricao')" class="text-red-600 text-xs mt-1">
+        <span *ngIf="descricao.errors?.['required']">Descrição é obrigatória</span>
+        <span *ngIf="descricao.errors?.['minlength']">Descrição deve ter pelo menos 10 caracteres</span>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-4">
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">
+          Tipo de Material *
+        </label>
+        <select
+          [(ngModel)]="formData.tipo_material"
+          name="tipo_material"
+          #tipoMaterial="ngModel"
+          required
+          [class.border-red-300]="isFieldInvalid('tipo_material')"
+          [class.focus:ring-red-500]="isFieldInvalid('tipo_material')"
+          class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+        >
+          <option *ngFor="let tipo of tiposMaterial" [value]="tipo.value">
+            {{ tipo.label }}
+          </option>
+        </select>
+        <div *ngIf="isFieldInvalid('tipo_material')" class="text-red-600 text-xs mt-1">
+          <span *ngIf="tipoMaterial.errors?.['required']">Tipo de material é obrigatório</span>
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">
+          Valor da Meta (kg/L) *
+        </label>
+        <input
+          type="number"
+          step="0.01"
+          [(ngModel)]="formData.valor_meta"
+          name="valor_meta"
+          #valorMeta="ngModel"
+          required
+          min="0.01"
+          pattern="[0-9.]*"
+          [class.border-red-300]="isFieldInvalid('valor_meta')"
+          [class.focus:ring-red-500]="isFieldInvalid('valor_meta')"
+          class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+          placeholder="0.00"
+        >
+        <div *ngIf="isFieldInvalid('valor_meta')" class="text-red-600 text-xs mt-1">
+          <span *ngIf="valorMeta.errors?.['required']">Valor da meta é obrigatório</span>
+          <span *ngIf="valorMeta.errors?.['min'] || valorMeta.errors?.['pattern']">Valor deve ser maior que zero</span>
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">
+          Status *
+        </label>
+        <select
+          [(ngModel)]="formData.status"
+          name="status"
+          #status="ngModel"
+          required
+          [class.border-red-300]="isFieldInvalid('status')"
+          [class.focus:ring-red-500]="isFieldInvalid('status')"
+          class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+        >
+          <option *ngFor="let statusOption of statusOptions" [value]="statusOption.value">
+            {{ statusOption.label }}
+          </option>
+        </select>
+        <div *ngIf="isFieldInvalid('status')" class="text-red-600 text-xs mt-1">
+          <span *ngIf="status.errors?.['required']">Status é obrigatório</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-4">
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">
+          Data de Início *
+        </label>
+        <input
+          type="date"
+          [(ngModel)]="formData.data_inicio"
+          name="data_inicio"
+          #dataInicio="ngModel"
+          required
+          [class.border-red-300]="isFieldInvalid('data_inicio')"
+          [class.focus:ring-red-500]="isFieldInvalid('data_inicio')"
+          class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+        >
+        <div *ngIf="isFieldInvalid('data_inicio')" class="text-red-600 text-xs mt-1">
+          <span *ngIf="dataInicio.errors?.['required']">Data de início é obrigatória</span>
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">
+          Data de Término *
+        </label>
+        <input
+          type="date"
+          [(ngModel)]="formData.data_fim"
+          name="data_fim"
+          #dataFim="ngModel"
+          required
+          [class.border-red-300]="isDataFimInvalid()"
+          [class.focus:ring-red-500]="isDataFimInvalid()"
+          class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+        >
+        <div *ngIf="isDataFimInvalid()" class="text-red-600 text-xs mt-1">
+          Data de término deve ser maior que data de início
+        </div>
+        <div *ngIf="isFieldInvalid('data_fim') && !isDataFimInvalid()" class="text-red-600 text-xs mt-1">
+          <span *ngIf="dataFim.errors?.['required']">Data de término é obrigatória</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex justify-end gap-3 pt-4">
+      <button
+        type="button"
+        (click)="onCancel()"
+        class="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors"
+      >
+        Cancelar
+      </button>
+      <button
+        type="submit"
+        [disabled]="metaForm.invalid"
+        class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+      >
+        {{ meta ? 'Atualizar' : 'Criar Meta' }}
+      </button>
+    </div>
+  </form>
+</div>

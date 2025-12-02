@@ -1,0 +1,80 @@
+<div 
+  class="bg-white rounded-xl shadow-sm border p-6"
+  [class.border-green-200]="recompensa.status === 'Ativa'"
+  [class.border-gray-100]="recompensa.status !== 'Ativa'"
+  [class.bg-green-50]="recompensa.status === 'Ativa'"
+>
+  <!-- Alerta de Baixo Estoque -->
+  <div *ngIf="emRisco" class="flex items-center gap-2 mb-4 p-3 bg-red-50 rounded-lg">
+    <i-feather name="alert-circle" class="w-5 h-5 text-red-600"></i-feather>
+    <span class="text-sm font-medium text-red-800">Apenas {{ recompensa.estoque }} unidades disponíveis</span>
+  </div>
+
+  <!-- Cabeçalho com Título e Categoria -->
+  <div class="flex items-start justify-between mb-4">
+    <div>
+      <h3 class="text-lg font-semibold text-gray-900">{{ recompensa.nome }}</h3>
+      <p class="text-sm text-gray-600 mt-1">{{ recompensa.descricao }}</p>
+    </div>
+    <span 
+      class="px-3 py-1 rounded-full text-xs font-medium bg-pink-100 text-pink-800"
+    >
+      {{ recompensa.categoria || 'Geral' }}
+    </span>
+  </div>
+
+  <div class="space-y-4">
+
+    <!-- Barra de Progresso dos Pontos -->
+    <div>
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-sm font-medium text-gray-700">Seus pontos</span>
+        <span class="text-sm font-semibold text-gray-900">
+          {{ pontosDisponiveis }} / {{ recompensa.pontos_necessarios }} pts
+        </span>
+      </div>
+      
+      <!-- Barra de Progresso -->
+      <div class="h-3 bg-gray-200 rounded-full overflow-hidden">
+        <div 
+          class="h-full bg-gradient-to-r from-pink-500 to-purple-600 rounded-full transition-all duration-300"
+          [style.width.%]="percentualPontos"
+        ></div>
+      </div>
+      
+      <p class="text-xs text-gray-600 mt-1 text-right">
+        {{ percentualPontos | number:'1.0-0' }}% dos pontos necessários
+      </p>
+    </div>
+
+    <!-- Validade -->
+    <div class="flex items-center gap-2 text-sm text-gray-600">
+      <i-feather name="calendar" class="w-4 h-4"></i-feather>
+      <span>Validade: {{ recompensa.validade_dias }} dias após resgate</span>
+    </div>
+
+    <!-- Botão de Resgate -->
+    <button
+      type="button"
+      (click)="onResgatar()"
+      [disabled]="!podeResgatar || isLoading"
+      class="w-full px-4 py-3 rounded-lg font-medium transition-colors flex items-center justify-center gap-2 text-sm"
+      [class]="{
+        'bg-pink-600 hover:bg-pink-700 text-white': podeResgatar && !isLoading,
+        'bg-gray-300 text-gray-500 cursor-not-allowed': !podeResgatar || isLoading
+      }"
+    >
+      <i-feather 
+        *ngIf="isLoading" 
+        name="loader" 
+        class="w-4 h-4 animate-spin"
+      ></i-feather>
+      <i-feather 
+        *ngIf="!isLoading && podeResgatar" 
+        name="shopping-cart" 
+        class="w-4 h-4"
+      ></i-feather>
+      {{ textoBotao }}
+    </button>
+  </div>
+</div>

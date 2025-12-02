@@ -1,0 +1,257 @@
+<div class="min-h-screen bg-gradient-to-br from-gray-50 to-amber-50/30 p-6">
+  <div class="max-w-6xl mx-auto">
+    <!-- Cabeçalho -->
+    <div class="flex items-center justify-between mb-8">
+      <div>
+        <div class="flex items-center gap-3 mb-2">
+          <div class="p-2 bg-amber-100 rounded-lg">
+            <i-feather name="award" class="w-6 h-6 text-amber-600"></i-feather>
+          </div>
+          <h1 class="text-3xl font-bold text-gray-900">Meus Pontos</h1>
+        </div>
+        <p class="text-gray-600">Acompanhe seu saldo e histórico de pontos</p>
+      </div>
+      <button
+        (click)="abrirFormulario()"
+        class="bg-amber-600 hover:bg-amber-700 text-white px-6 py-3 rounded-lg font-medium transition-colors inline-flex items-center"
+      >
+        <i-feather name="plus" class="w-5 h-5 mr-2"></i-feather>
+        Solicitar Pontos
+      </button>
+    </div>
+
+    <!-- Formulário (aparece inline quando showForm = true) -->
+    <div *ngIf="showForm" class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 mb-8">
+        <div class="flex items-center justify-between mb-4">
+            <h3 class="text-lg font-semibold text-gray-900">
+            Nova Solicitação de Pontos
+            </h3>
+            <button 
+            type="button"
+            (click)="fecharFormulario()"
+            class="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+            >
+            <i-feather name="x" class="w-5 h-5 text-gray-600"></i-feather>
+            </button>
+        </div>
+
+        <form (ngSubmit)="onSubmit()" class="space-y-4">
+            <div class="grid md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">
+                    Número da Comanda
+                    </label>
+                    <input
+                    type="text"
+                    [(ngModel)]="formData.numero_comanda"
+                    name="numero_comanda"
+                    class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+                    placeholder="Ex: 1234"
+                    required
+                    >
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">
+                    Pontos Solicitados
+                    </label>
+                    <input
+                    type="number"
+                    [(ngModel)]="formData.pontos_solicitados"
+                    name="pontos_solicitados"
+                    class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+                    placeholder="Ex: 10"
+                    required
+                    >
+                </div>
+            </div>
+
+            <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">
+                Descrição do Não Desperdício
+            </label>
+                <textarea
+                    [(ngModel)]="formData.descricao"
+                    name="descricao"
+                    rows="4"
+                    class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent resize-none"
+                    placeholder="Descreva como você evitou o desperdício..."
+                    required
+                ></textarea>
+            </div>
+
+            <div class="flex justify-end gap-3 pt-4">
+                <button
+                    type="button"
+                    (click)="fecharFormulario()"
+                    class="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors"
+                >
+                    Cancelar
+                </button>
+                <button
+                    type="submit"
+                    [disabled]="isSubmitting"
+                    class="px-4 py-2 bg-amber-600 text-white rounded-lg hover:bg-amber-700 disabled:bg-amber-300 disabled:cursor-not-allowed transition-colors"
+                >
+                    {{ isSubmitting ? 'Enviando...' : 'Solicitar Pontos' }}
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Resto do conteúdo permanece igual -->
+    <!-- Card Principal de Pontos -->
+    <div class="bg-gradient-to-r from-amber-600 to-orange-600 rounded-2xl shadow-lg p-8 mb-8 text-white">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <p class="text-amber-100 mb-2">Saldo Atual</p>
+          <p class="text-5xl font-bold">{{ formatarNumero(pontosAtuais) }}</p>
+          <p class="text-amber-100 mt-1">pontos disponíveis</p>
+        </div>
+        <i-feather name="award" class="w-20 h-20 text-white/30"></i-feather>
+      </div>
+
+      <div class="border-t border-white/20 pt-6 mt-6">
+        <p class="text-sm text-amber-100 mb-2">Progresso até a próxima meta</p>
+        <div class="h-3 bg-white/20 rounded-full overflow-hidden mb-2">
+          <div
+            class="h-full bg-white rounded-full transition-all duration-500"
+            [style.width.%]="getProgressoMeta()"
+          ></div>
+        </div>
+        <p class="text-sm text-white">
+          Faltam {{ getProximaMeta() - pontosAtuais }} pontos para atingir {{ getProximaMeta() }} pontos
+        </p>
+      </div>
+    </div>
+
+    <!-- Cards de Estatísticas -->
+    <div class="grid md:grid-cols-3 gap-6 mb-8">
+      <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+        <div class="flex items-center gap-4">
+          <div class="p-3 bg-green-100 rounded-lg">
+            <i-feather name="trending-up" class="w-6 h-6 text-green-600"></i-feather>
+          </div>
+          <div>
+            <p class="text-sm text-gray-600">Total Acumulado</p>
+            <p class="text-2xl font-bold text-gray-900">{{ formatarNumero(totalAcumulado) }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+        <div class="flex items-center gap-4">
+          <div class="p-3 bg-purple-100 rounded-lg">
+            <i-feather name="gift" class="w-6 h-6 text-purple-600"></i-feather>
+          </div>
+          <div>
+            <p class="text-sm text-gray-600">Total Resgatado</p>
+            <p class="text-2xl font-bold text-gray-900">{{ formatarNumero(totalResgatado) }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+        <div class="flex items-center gap-4">
+          <div class="p-3 bg-yellow-100 rounded-lg">
+            <i-feather name="clock" class="w-6 h-6 text-yellow-600"></i-feather>
+          </div>
+          <div>
+            <p class="text-sm text-gray-600">Solicitações Pendentes</p>
+            <p class="text-2xl font-bold text-gray-900">{{ solicitacoesPendentes }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grid com Histórico e Solicitações -->
+    <div class="grid lg:grid-cols-2 gap-8">
+      <!-- Histórico de Transações -->
+      <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+        <h2 class="text-lg font-semibold text-gray-900 mb-4">Histórico de Transações</h2>
+        
+        <div class="space-y-3">
+          <div *ngFor="let transacao of minhasTransacoes.slice(0, 5)" 
+               class="flex items-center justify-between p-4 border border-gray-100 rounded-lg hover:bg-gray-50 transition-colors">
+            <div class="flex items-center gap-3">
+              <div class="p-2 rounded-lg" 
+                   [ngClass]="transacao.tipo === 'Acúmulo' ? 'bg-green-100' : 'bg-purple-100'">
+                <i-feather [name]="transacao.tipo === 'Acúmulo' ? 'check-circle' : 'gift'" 
+                          [class]="transacao.tipo === 'Acúmulo' ? 'text-green-600' : 'text-purple-600'" 
+                          class="w-5 h-5"></i-feather>
+              </div>
+              <div>
+                <p class="font-medium text-gray-900">{{ transacao.descricao }}</p>
+                <p class="text-sm text-gray-600">
+                  {{ formatarData(transacao.data) }}
+                </p>
+              </div>
+            </div>
+            <span class="text-lg font-bold"
+                  [ngClass]="transacao.tipo === 'Acúmulo' ? 'text-green-600' : 'text-purple-600'">
+              {{ transacao.tipo === 'Acúmulo' ? '+' : '-' }}{{ transacao.pontos }}
+            </span>
+          </div>
+
+          <div *ngIf="minhasTransacoes.length === 0 && !isLoading" class="text-center py-8">
+            <i-feather name="award" class="w-12 h-12 mx-auto mb-3 text-gray-300"></i-feather>
+            <p class="text-gray-500">Você ainda não tem transações registradas.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Minhas Solicitações -->
+      <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+        <h2 class="text-lg font-semibold text-gray-900 mb-4">Minhas Solicitações</h2>
+        
+        <div class="space-y-3">
+          <div *ngFor="let solicitacao of minhasSolicitacoes.slice(0, 5)" 
+               class="border border-gray-100 rounded-lg p-4 hover:bg-gray-50 transition-colors">
+            
+            <div class="flex items-start justify-between mb-3">
+              <div class="flex items-center gap-3">
+                <i-feather [name]="getIconeStatus(solicitacao.status)" 
+                          [class]="getCorStatus(solicitacao.status)" 
+                          class="w-5 h-5"></i-feather>
+                <div>
+                  <p class="font-medium text-gray-900">
+                    Comanda #{{ solicitacao.numero_comanda }}
+                  </p>
+                  <p class="text-sm text-gray-600">
+                    {{ formatarData(solicitacao.data_solicitacao) }}
+                  </p>
+                </div>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-medium"
+                    [ngClass]="getBgCorStatus(solicitacao.status)">
+                {{ solicitacao.status }}
+              </span>
+            </div>
+
+            <p class="text-sm text-gray-600 mb-2">{{ solicitacao.descricao }}</p>
+            
+            <div class="flex items-center justify-between text-sm">
+              <span class="font-semibold text-amber-600">
+                {{ solicitacao.pontos_solicitados }} pontos
+              </span>
+              <span *ngIf="solicitacao.status === 'Recusada' && solicitacao.motivo_recusa" 
+                    class="text-red-600 text-xs">
+                Motivo: {{ solicitacao.motivo_recusa }}
+              </span>
+            </div>
+          </div>
+
+          <div *ngIf="minhasSolicitacoes.length === 0 && !isLoading" class="text-center py-8">
+            <i-feather name="clock" class="w-12 h-12 mx-auto mb-3 text-gray-300"></i-feather>
+            <p class="text-gray-500">Você ainda não tem solicitações.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading -->
+    <div *ngIf="isLoading" class="flex justify-center items-center py-12">
+      <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-amber-600"></div>
+    </div>
+  </div>
+</div>

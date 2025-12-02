@@ -1,0 +1,140 @@
+<div class="min-h-screen bg-gradient-to-br from-emerald-50 via-white to-emerald-50 flex items-center justify-center p-4">
+  <div class="w-full max-w-sm">
+    
+    <!-- Logo e Título -->
+    <div class="text-center mb-8">
+      <div class="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-emerald-600 to-emerald-700 rounded-2xl mb-4 shadow-lg">
+        <i-feather name="feather" class="w-8 h-8 text-white"></i-feather>
+      </div>
+      <h1 class="text-3xl font-bold text-gray-900 mb-2">
+        Acesso ao GSR
+      </h1>
+      <p class="text-gray-600">
+        Entre com sua conta de administrador, cliente ou assistente
+      </p>
+    </div>
+
+    <!-- Alert de Erro -->
+    <div *ngIf="errorMessage" 
+         class="mb-4 p-4 bg-red-50 border border-red-200 rounded-lg flex items-center gap-3 animate-fade-in">
+      <i-feather name="alert-circle" class="w-5 h-5 text-red-600 flex-shrink-0"></i-feather>
+      <p class="text-red-800 text-sm">{{ errorMessage }}</p>
+    </div>
+
+    <!-- Card de Login -->
+    <div class="bg-white rounded-2xl shadow-xl border border-gray-100 p-8">
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="space-y-6">
+        
+        <!-- Email -->
+        <div class="space-y-2">
+          <label for="email" class="text-sm font-medium text-gray-700">
+            Email
+          </label>
+          <div class="relative">
+            <i-feather name="mail" class="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400"></i-feather>
+            <input
+              id="email"
+              type="email"
+              formControlName="email"
+              placeholder="seu@email.com"
+              class="w-full pl-10 h-12 rounded-md border transition-all"
+              [class.border-gray-200]="!isFieldInvalid('email')"
+              [class.border-red-300]="isFieldInvalid('email')"
+              [class.focus:border-emerald-500]="!isFieldInvalid('email')"
+              [class.focus:border-red-500]="isFieldInvalid('email')"
+              [class.focus:ring-1]="true"
+              [class.focus:ring-emerald-500]="!isFieldInvalid('email')"
+              [class.focus:ring-red-500]="isFieldInvalid('email')"
+            />
+          </div>
+          <div *ngIf="isFieldInvalid('email')" class="flex items-center gap-1 text-red-600 text-sm">
+            <i-feather name="info" class="w-4 h-4"></i-feather>
+            <span>{{ getFieldErrorMessage('email') }}</span>
+          </div>
+        </div>
+
+        <!-- Senha -->
+        <div class="space-y-2">
+          <label for="password" class="text-sm font-medium text-gray-700">
+            Senha
+          </label>
+          <div class="relative">
+            <i-feather name="lock" class="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400"></i-feather>
+            <input
+              id="password"
+              type="password"
+              formControlName="password"
+              placeholder="Sua senha"
+              class="w-full pl-10 h-12 rounded-md border transition-all"
+              [class.border-gray-200]="!isFieldInvalid('password')"
+              [class.border-red-300]="isFieldInvalid('password')"
+              [class.focus:border-emerald-500]="!isFieldInvalid('password')"
+              [class.focus:border-red-500]="isFieldInvalid('password')"
+              [class.focus:ring-1]="true"
+              [class.focus:ring-emerald-500]="!isFieldInvalid('password')"
+              [class.focus:ring-red-500]="isFieldInvalid('password')"
+            />
+          </div>
+          <div *ngIf="isFieldInvalid('password')" class="flex items-center gap-1 text-red-600 text-sm">
+            <i-feather name="info" class="w-4 h-4"></i-feather>
+            <span>{{ getFieldErrorMessage('password') }}</span>
+          </div>
+        </div>
+
+        <!-- Opções e Links -->
+        <div class="flex items-center justify-between">
+          <div class="flex items-center">
+            <input
+              id="rememberMe"
+              type="checkbox"
+              formControlName="rememberMe"
+              class="w-4 h-4 rounded border-gray-300 text-emerald-600 focus:ring-emerald-500"
+            />
+            <label for="rememberMe" class="ml-2 block text-sm text-gray-900">
+              Lembrar-me
+            </label>
+          </div>
+          <a href="#" class="text-sm font-medium text-emerald-600 hover:text-emerald-700">
+            Esqueceu a senha?
+          </a>
+        </div>
+
+        <!-- Botão de Login -->
+        <button
+          type="submit"
+          [disabled]="isLoading || loginForm.invalid"
+          class="w-full h-12 bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-700 hover:to-emerald-800 text-white font-semibold rounded-lg shadow-md transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
+        >
+          <span *ngIf="!isLoading">Entrar</span>
+          <span *ngIf="isLoading" class="flex items-center gap-2">
+            <i-feather name="loader" class="w-4 h-4 animate-spin"></i-feather>
+            Entrando...
+          </span>
+        </button>
+      </form>
+
+      <!-- Divisor -->
+      <div class="relative my-6">
+        <div class="absolute inset-0 flex items-center">
+          <div class="w-full border-t border-gray-200"></div>
+        </div>
+        <div class="relative flex justify-center text-sm">
+          <span class="px-4 bg-white text-gray-500">ou</span>
+        </div>
+      </div>
+
+      <!-- Link para Cadastro -->
+      <div class="text-center text-sm">
+        <span class="text-gray-600">Não tem uma conta? </span>
+        <a routerLink="/registro" class="text-emerald-600 hover:text-emerald-700 font-semibold cursor-pointer">
+          Criar Conta
+        </a>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <p class="text-center text-sm text-gray-500 mt-6">
+      © 2025 GSR. Todos os direitos reservados.
+    </p>
+  </div>
+</div>
